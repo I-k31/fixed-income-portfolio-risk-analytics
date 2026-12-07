@@ -1,5 +1,3 @@
-# fixed-income-portfolio-risk-analytics
-
 # Fixed-Income Portfolio Risk Analytics
 
 A Python and Power BI project analyzing a simulated fixed-income portfolio, with a focus on bond valuation, interest-rate risk, credit exposure, historical yield movements, and stress testing.
