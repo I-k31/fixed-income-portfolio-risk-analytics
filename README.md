@@ -96,4 +96,168 @@ Market values were calculated by multiplying each bond's face value by its calcu
 Two duration measures were calculated:
 
 - **Macaulay Duration:** Measures the present-value-weighted average timing of a bond's cash flows.
-- **Modified Duration:** Estimates the
+- **Modified Duration:** Estimates the percentage change in bond price resulting from a change in yield.
+
+Convexity was also calculated to account for the nonlinear relationship between bond prices and yields.
+
+The duration-convexity approximation was used to estimate bond price changes:
+
+\[
+\frac{\Delta P}{P}
+\approx -D_{\text{mod}}\Delta y
++\frac{1}{2}C(\Delta y)^2
+\]
+
+Where:
+- \(D_{\text{mod}}\) = Modified duration
+- \(C\) = Convexity
+- \(\Delta y\) = Change in yield
+
+### 3. Portfolio Exposure Analysis
+
+The portfolio was analyzed across several dimensions:
+
+- Government versus corporate exposure.
+- Market-value-weighted portfolio allocation.
+- Corporate credit spread exposure.
+- Short-, medium-, and long-term maturity concentration.
+- Market-value-weighted portfolio duration and convexity.
+
+### 4. Historical Yield Analysis
+
+Historical Canadian benchmark yields were examined to understand changes in interest-rate conditions between 2020 and 2026.
+
+The analysis included:
+- Historical yield trends across six maturities.
+- Yield correlation analysis.
+- Annual average yields.
+- Annualized volatility of daily yield changes.
+- Largest historical daily yield increases and decreases.
+
+### 5. Historical Stress Testing
+
+A historical interest-rate scenario was constructed by comparing annual average yields from 2021 and 2023.
+
+The resulting yield changes were mapped to the corresponding portfolio bond maturities.
+
+Duration and convexity were then used to estimate the impact of these historical yield changes on individual bond prices and portfolio market value.
+
+Finally, loss contributions were calculated to identify which bonds accounted for the largest share of estimated portfolio losses.
+
+## Key Results
+
+### Portfolio Valuation
+
+| Metric | Result |
+|---|---:|
+| Total Face Value | $5,000,000 |
+| Total Market Value | $4,904,724 |
+| Number of Bonds | 5 |
+| Government Exposure | 60.09% |
+| Corporate Exposure | 39.91% |
+
+### Portfolio Interest-Rate Risk
+
+| Metric | Result |
+|---|---:|
+| Weighted Average Modified Duration | 5.41 |
+| Weighted Average Convexity | 41.24 |
+
+The portfolio's modified duration of 5.41 indicates an estimated price decline of approximately 5.41% for a one-percentage-point parallel increase in yields, before accounting for convexity.
+
+### Interest-Rate Scenarios
+
+| Scenario | Estimated Portfolio Impact |
+|---|---:|
+| Rates increase by 0.5 percentage points | -$130,074 |
+| Rates increase by 1.0 percentage point | -$255,090 |
+| Rates decrease by 1.0 percentage point | +$275,320 |
+
+These estimates incorporate both modified duration and convexity.
+
+### Historical Stress Test
+
+The historical scenario compares annual average yields from 2021 and 2023.
+
+The estimated portfolio impact was approximately:
+
+| Metric | Result |
+|---|---:|
+| Estimated Portfolio Loss | $569,107 |
+| Estimated Portfolio Loss (%) | 11.60% |
+| Estimated Remaining Portfolio Value | $4,335,617 |
+
+### Largest Contributors to Estimated Stress Loss
+
+| Bond | Loss Contribution |
+|---|---:|
+| GOV-10Y | 25.65% |
+| CORP-10Y | 24.25% |
+| GOV-5Y | 19.23% |
+| CORP-5Y | 18.76% |
+| GOV-2Y | 12.11% |
+
+The two 10-year bonds account for approximately 49.90% of the estimated total stress loss.
+
+This highlights the importance of longer-duration holdings when assessing portfolio sensitivity to interest-rate movements.
+
+## Power BI Dashboard
+
+The Power BI dashboard summarizes the main portfolio risk metrics and historical analysis.
+
+It includes:
+
+- Portfolio Market Value
+- Portfolio Modified Duration
+- Portfolio Convexity
+- Historical Stress Loss
+- Portfolio Allocation by Bond Type
+- Modified Duration by Bond
+- Historical Stress Loss by Bond
+- Canadian Benchmark Bond Yield Trends (2020–2026)
+
+The dashboard provides a visual overview of portfolio composition, interest-rate sensitivity, and estimated stress-test impacts.
+
+## Repository Structure
+
+```text
+fixed-income-portfolio-risk-analytics/
+│
+├── Fixed Income.ipynb
+│
+├── Portfolio_Dashboard.pbix
+│
+├── dashboard_preview.png
+│
+├── portfolio_risk_analysis.csv
+├── portfolio_exposure.csv
+├── maturity_exposure.csv
+├── stress_contributions.csv
+├── historical_yields.csv
+│
+└── README.md
+```
+
+## Limitations and Assumptions
+
+This project is an educational portfolio risk analysis using simulated bond holdings and publicly available historical benchmark yield data.
+
+Important assumptions and limitations include:
+
+- Bond characteristics, including coupon rates, face values, and corporate credit spreads, are simulated rather than sourced from actual securities.
+- The portfolio is hypothetical and does not represent an actual institutional investment portfolio.
+- Canadian benchmark bond yields are used as approximate reference yields rather than a complete zero-coupon spot yield curve.
+- Corporate credit spreads are assumed to remain unchanged during interest-rate stress scenarios.
+- Stress-test estimates use duration and convexity approximations rather than full bond repricing.
+- Large yield movements may reduce the accuracy of duration-convexity approximations.
+- The historical stress scenario compares annual average yields across two years rather than reproducing a specific point-in-time market event.
+
+## Conclusion
+
+This project demonstrates how fixed-income portfolio risk can be evaluated through bond valuation, duration and convexity analysis, credit exposure measurement, historical yield analysis, and interest-rate stress testing.
+
+By combining Python-based financial calculations with Power BI visualization, the project provides insight into portfolio sensitivity to changing interest-rate environments and identifies the holdings contributing most to estimated portfolio losses.
+
+**Data source:** Bank of Canada Valet API  
+**Tools:** Python, Pandas, NumPy, Matplotlib, SciPy, Power BI  
+**Project Type:** Fixed-Income Portfolio Risk Analytics
