@@ -6,7 +6,11 @@ The project combines historical Canadian government benchmark yield data from th
 
 ## Dashboard Preview
 
-![Fixed-Income Portfolio Risk Dashboard](Portfolio_analytics (Page 1 of Dashboard).png) (Advanced Risk Analysis Dashboard (Page 2 of Dashboard).png)
+### Portfolio Risk Dashboard
+![Fixed-Income Portfolio Risk Dashboard](Portfolio_analytics%20(Page%201%20of%20Dashboard).png)
+
+### Advanced Risk Analysis Dashboard
+![Advanced Risk Analysis Dashboard](Advanced%20Risk%20Analysis%20Dashboard%20(Page%202%20of%20Dashboard).png)
 
 ## Key Findings
 
